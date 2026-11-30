@@ -1019,3 +1019,217 @@ projects:
     notes:
       en: Categorized as other because the schema has no driver category. Supported setup is Windows 10 22H2 x64 or Windows 11 x64 with one USB printer and A4 paper. The model is not named.
       zh: schema 里没有 driver 分类，所以归到 other。支持的环境是 Windows 10 22H2 x64 或 Windows 11 x64、一台 USB 打印机、A4 纸。没写模型名。
+
+  - id: rockbox-yp3
+    name: Rockbox for the YP3 (rockslop)
+    summary:
+      en: A Rockbox port to an undocumented $9 AliExpress "YP3" MP3 player with 512 KiB of SRAM, including reverse-engineered drivers and a Bluetooth HAL, which the author says Claude Code with Opus 5.5 wrote while he acted as PM and QA.
+      zh: 把 Rockbox 移植到一台没有任何文档、只有 512 KiB SRAM 的 9 美元速卖通 “YP3” MP3 播放器上，逆向出来的驱动和蓝牙 HAL 都包括在内。作者说代码是 Claude Code 配 Opus 5.5 写的，他自己只做产品和测试。
+    description:
+      en: The author hooked up ghidra-mcp so the agent could pull the stock firmware apart, inject tasks into its FreeRTOS in bootloader mode to probe the hardware, and write drivers before the first Rockbox boot. The drivers were later redone in a clean-room setup (one agent with Ghidra, a referee agent, and an implementation agent). The agent flashed, rebooted, and read test logs on its own, using a webcam on the screen, Line In for audio, and a PC Bluetooth stack posing as headphones. The port started in Codex with Sol 5.6, which the author found slow, then moved to Claude Code with Opus 5.5. A second player (TS17) reached a usable alpha in about four hours with the reusable toolkit auto-rockbox.
+      zh: 作者接上 ghidra-mcp，让 agent 拆原厂固件，在 bootloader 模式下往它的 FreeRTOS 里注入任务来探测硬件，在第一次启动 Rockbox 之前就把驱动写好。后来又用 clean-room 方式重写了驱动：一个 agent 看 Ghidra，一个 agent 当裁判，一个 agent 负责实现。刷机、重启、看测试日志都是 agent 自己做的，看屏幕靠摄像头，听声音接 Line In，测蓝牙时让电脑扮成耳机。移植一开始用的是 Codex 配 Sol 5.6，作者嫌它太慢，后来换成 Claude Code 配 Opus 5.5。有了可复用的工具包 auto-rockbox 之后，第二台播放器（TS17）大约四小时就做到了可用的 alpha。
+    repo_url: "https://github.com/jaydens-tasty-slop/rockbox"
+    homepage_url: "https://rockslop.jayd.ml/"
+    article_urls:
+      - "https://jayd.ml/2026/11/14/rockbox-on-yp3.html"
+      - "https://news.ycombinator.com/item?id=50624446"
+      - "https://github.com/jaydens-tasty-slop/auto-rockbox"
+    harnesses: [claude-code, codex]
+    models: [claude-opus-5.5, gpt-5.6-sol]
+    categories: [os]
+    difficulty: high
+    evidence:
+      - type: author_blog
+        url: "https://jayd.ml/2026/11/14/rockbox-on-yp3.html"
+        quote: "To be clear: this is 100% vibecoded. I have only glanced at some of the code it wrote. I contributed my approach to development and testing, was the PM and QA person"
+        accessed: "2026-11-30"
+      - type: author_blog
+        url: "https://jayd.ml/2026/11/14/rockbox-on-yp3.html"
+        quote: "This port was started with Codex/Sol 5.6. It was making progress, but was incredibly risk averse and slow."
+        accessed: "2026-11-30"
+      - type: commit_trailer
+        url: "https://github.com/jaydens-tasty-slop/rockbox/commits/master"
+        quote: "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+        accessed: "2026-11-30"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The author set the approach and test setup, rebooted the player when needed, and checked results such as the power-off sequence and FM tuning. He says he only glanced at the code.
+      zh: 作者定做法、搭测试环境，必要时手动重启播放器，关机流程、FM 调台这类问题由他来核对。他说代码自己只扫过几眼。
+    verified: author_claimed
+    stars: 7
+    stars_checked_at: "2026-11-30"
+    license: GPL-2.0
+    languages: [C]
+    status: active
+    listed_at: "2026-11-30"
+    first_public_at: "2026-11-14"
+    notes:
+      en: Rockbox is replacement firmware with its own kernel, so this is filed under os. The repository is a Rockbox tree with the YP3 port, the Bluetooth stack, and added games; older commits come from upstream Rockbox developers. GitHub shows no license, but docs/COPYING is the GPLv2 text that Rockbox uses. Builds and a flasher are published from jaydens-tasty-slop/rockslop.
+      zh: Rockbox 是带自有内核的替换固件，所以归到 os。仓库是一份 Rockbox 源码树，加上 YP3 移植、蓝牙协议栈和新增的游戏；比较早的提交来自 Rockbox 上游开发者。GitHub 显示没有许可证，但 docs/COPYING 是 Rockbox 用的 GPLv2 文本。编译好的固件和刷机工具在 jaydens-tasty-slop/rockslop 发布。
+
+  - id: rkqemu
+    name: rkqemu (RK3588 in QEMU)
+    summary:
+      en: QEMU platform support for the Rockchip RK3588 SoC that boots unmodified Armbian images to a KDE desktop, written mostly by GLM 5.3 from the RK3588 TRM and the Arm v8-A spec.
+      zh: 给 QEMU 加上 Rockchip RK3588 平台支持，能把没改过的 Armbian 镜像一路启动到 KDE 桌面。代码大部分是 GLM 5.3 照着 RK3588 TRM 和 Arm v8-A 规范写的。
+    description:
+      en: "The author split the leaked RK3588 Technical Reference Manual and the Arm v8-A profile spec into text files for the model, then gave it milestones: his own rk bootloader, the proprietary DDR image (with maskrom access to a real Orange Pi 5), EDK II, ATF, a minimal Linux and BusyBox, and finally stock Armbian. The README lists emulated 16 GB LPDDR5 with DDR training, HDMI, VOP2, eDP, GPIO, IOMUX, PMU, crypto, and VirtIO GPU acceleration over PCIe; the Mali GPU and NPU are not implemented. Later commits add an H.264 video decoder through libavcodec and basic RK3528, RK3568, and RK3538 support. The code is a small patch to a QEMU submodule plus a hw/arm/rk3588 source tree."
+      zh: 作者把流出的 RK3588 技术参考手册和 Arm v8-A 规范拆成文本文件给模型参考，然后定了几个里程碑：先跑他自己的 rk bootloader，再跑厂商的 DDR 镜像（让模型用 maskrom 访问一块真的 Orange Pi 5），然后是 EDK II、ATF、最小 Linux 加 BusyBox，最后是原版 Armbian。README 里列的已实现部分有 16 GB LPDDR5 和 DDR training、HDMI、VOP2、eDP、GPIO、IOMUX、PMU、加密模块，以及走 PCIe 的 VirtIO GPU 加速；Mali GPU 和 NPU 没有做。后面的提交又加了基于 libavcodec 的 H.264 解码，以及 RK3528、RK3568、RK3538 的基础支持。代码是 QEMU 子模块上的一个小补丁，加上 hw/arm/rk3588 下的一套源码。
+    repo_url: "https://github.com/petabyt/clanker-rkqemu"
+    homepage_url: null
+    article_urls:
+      - "https://news.ycombinator.com/item?id=50685105"
+    harnesses: [unknown]
+    models: [glm-5.3, mimo-2.6-pro-flash, claude-haiku-5.5]
+    categories: [emulator]
+    difficulty: high
+    evidence:
+      - type: author_readme
+        url: "https://github.com/petabyt/clanker-rkqemu"
+        quote: "Mostly done by GLM5.3. I gave it the leaked RK3588 TRM and ARM v8a profile spec split up into text files for referencing."
+        accessed: "2026-11-30"
+      - type: commit_trailer
+        url: "https://github.com/petabyt/clanker-rkqemu/commit/d91c687"
+        quote: "Initial Genbook/Orange Pi 5 emulation profile ... - GLM 5.3, Mimo 2.6 Pro Flash, Claude Haiku 5.5"
+        accessed: "2026-11-30"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The author prepared the reference documents, set the boot milestones, and gave the model access to real hardware for the DDR work. How much code he edited by hand is not stated.
+      zh: 作者准备参考文档、定启动里程碑，做 DDR 那一步时让模型能访问真机。有多少代码是他手改的，没有写。
+    verified: author_claimed
+    stars: 39
+    stars_checked_at: "2026-11-30"
+    license: null
+    languages: [C]
+    status: active
+    listed_at: "2026-11-30"
+    first_public_at: "2026-10-13"
+    notes:
+      en: The harness is not named. The models come from the first commit message; the README credits GLM 5.3 for most of the work. No license file was found; the patched QEMU itself is GPL. The repository was created in October 2026 and reached Hacker News on 29 November 2026.
+      zh: 没写用的是哪个 harness。模型名取自第一条提交说明，README 说大部分是 GLM 5.3 做的。仓库没有找到许可证文件，被打补丁的 QEMU 本身是 GPL。仓库 2026 年 10 月建立，11 月 29 日上了 Hacker News。
+
+  - id: erxos
+    name: erXos
+    summary:
+      en: A capability-microkernel OS for AArch64 in which drivers, file systems, the network stack, and services are supervised Erlang processes, built by its author with Claude Code; every sampled commit is co-authored by Claude Opus 5.5.
+      zh: 面向 AArch64 的能力式微内核操作系统，驱动、文件系统、网络栈和系统服务都是受监督的 Erlang 进程。作者用 Claude Code 做的，抽查到的提交全部带 Claude Opus 5.5 的共同作者署名。
+    description:
+      en: erXos runs one Erlang system across the whole machine on top of a small capability microkernel, so a crashed driver or file system is restarted by its supervisor and the running machine can be inspected from an Erlang shell down to kernel objects. It boots to a shell on QEMU virt (1 to 8 CPUs) and on a real Raspberry Pi 4, where the SD card and Ethernet work. The kernel layer is currently a modified L4Re Fiasco, with the project's own C kernel on the roadmap. The repository's CLAUDE.md is the working agreement for the agents, including a rule to put technical questions first to a Claude Opus 5.5 subagent and a Codex gpt-6-astra pass before asking the author.
+      zh: erXos 在一个小的能力式微内核上跑一整套横跨全机的 Erlang 系统，驱动或文件系统崩了由监督者重启，正在运行的机器可以从 Erlang shell 一直看到内核对象。它能在 QEMU virt（1 到 8 个 CPU）上启动到 shell，也能在真的树莓派 4 上跑，SD 卡和以太网可用。内核层目前是改过的 L4Re Fiasco，路线图里打算换成项目自己写的 C 内核。仓库里的 CLAUDE.md 是给 agent 的工作约定，其中一条是：技术问题先交给一个 Claude Opus 5.5 子 agent 和一次 Codex gpt-6-astra 评审，解决不了再问作者。
+    repo_url: "https://github.com/stass/erXos"
+    homepage_url: "https://stass.github.io/erXos/"
+    article_urls:
+      - "https://news.ycombinator.com/item?id=50568169"
+    harnesses: [claude-code, codex]
+    models: [claude-opus-5.5, gpt-6-astra]
+    categories: [os, kernel]
+    difficulty: very-high
+    evidence:
+      - type: author_blog
+        url: "https://news.ycombinator.com/item?id=50568169"
+        quote: "This is something I was pondering for a while, and finally was able to prototype thanks to AI coding agents."
+        accessed: "2026-11-30"
+      - type: author_readme
+        url: "https://github.com/stass/erXos/blob/master/CLAUDE.md"
+        quote: "Put a technical question first to two advisors: a Claude Opus 5.5 subagent at `max` effort and a Codex `gpt-6-astra` pass at `high` reasoning effort in a read-only sandbox."
+        accessed: "2026-11-30"
+      - type: commit_trailer
+        url: "https://github.com/stass/erXos/commits/master"
+        quote: "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+        accessed: "2026-11-30"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The author wrote the design principles and keeps scope, priorities, licenses, pushes, and security decisions for himself; agents do the implementation and ask him only what the two advisors cannot settle.
+      zh: 设计原则是作者写的，范围、优先级、许可证、推送和安全相关的决定都由他自己拿；实现交给 agent，两个顾问都定不了的问题才去问他。
+    verified: commit_attribution
+    stars: 14
+    stars_checked_at: "2026-11-30"
+    license: BSD-2-Clause
+    languages: [Erlang, C, C++]
+    status: research
+    listed_at: "2026-11-30"
+    first_public_at: "2026-11-19"
+    notes:
+      en: The Show HN post was on 19 November 2026, one day before this scan's window. The current kernel is a modified Fiasco (C++), not written from scratch. All 60 commits sampled on 11 and 28–29 November carry the Claude Opus 5.5 trailer; the full history was not checked. Codex appears only as a read-only advisor.
+      zh: Show HN 是 2026 年 11 月 19 日发的，比这次扫描的时间窗口早一天。现在用的内核是改过的 Fiasco（C++），不是从零写的。抽查了 11 月 11 日和 28–29 日的 60 条提交，全部带 Claude Opus 5.5 署名，完整历史没有逐条查。Codex 只当只读顾问。
+
+  - id: waarm64
+    name: waarm64
+    summary:
+      en: A whole-system AArch64 emulator in the browser that boots unmodified Linux images through UEFI and compiles guest code to WebAssembly at run time, developed with Claude; every sampled commit carries a Claude co-author trailer.
+      zh: 在浏览器里跑的整机 AArch64 模拟器，通过 UEFI 启动没改过的 Linux 镜像，运行时把客户机代码编译成 WebAssembly。开发时用的是 Claude，抽查到的提交全部带 Claude 共同作者署名。
+    description:
+      en: waarm64 emulates the hardware rather than an OS, so Linux images boot with their own kernels as they would on a real machine or in QEMU. It supports up to 8 cores, each on its own thread with real atomics, and up to 16 GiB of memory; graphics go through virgl to a renderer written for the project, fast enough for an Arch Linux desktop with a browser, video, and 3D. The core is Rust compiled to WebAssembly, with EDK2 as the UEFI firmware. The README says CLAUDE.md and the PLAN, KICKOFF, and HANDOVER files are written for the AI agents that work on the repository.
+      zh: waarm64 模拟的是硬件而不是操作系统，所以 Linux 镜像会用自己的内核启动，跟在真机或 QEMU 上一样。最多支持 8 个核（每个核一个线程，用真正的原子操作）和 16 GiB 内存；图形走 virgl，交给项目自己写的渲染器，速度够跑带浏览器、视频和 3D 的 Arch Linux 桌面。核心是编译成 WebAssembly 的 Rust，UEFI 固件用 EDK2。README 说 CLAUDE.md 和 PLAN、KICKOFF、HANDOVER 这些文件是写给在仓库里干活的 AI agent 看的。
+    repo_url: "https://github.com/gbl08ma/waarm64"
+    homepage_url: "https://waarm64.com/"
+    article_urls:
+      - "https://news.ycombinator.com/item?id=50630234"
+    harnesses: [claude-code]
+    models: [claude-opus-5.5, claude-sonnet-5.5]
+    categories: [emulator]
+    difficulty: very-high
+    evidence:
+      - type: commit_trailer
+        url: "https://github.com/gbl08ma/waarm64/commits/main"
+        quote: "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+        accessed: "2026-11-30"
+      - type: commit_trailer
+        url: "https://github.com/gbl08ma/waarm64/commits/main"
+        quote: "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+        accessed: "2026-11-30"
+      - type: author_readme
+        url: "https://github.com/gbl08ma/waarm64"
+        quote: "CLAUDE.md has every command, the conventions and the working rules. It is written for the AI agents that work on the repository"
+        accessed: "2026-11-30"
+    human_involvement: unknown
+    human_involvement_notes:
+      en: The author says the project is set up for development by one person with agentic help, but does not say how the work is split between him and the agents.
+      zh: 作者说这个项目是按一个人借助 agent 开发来搭的，但没说他和 agent 之间怎么分工。
+    verified: commit_attribution
+    stars: 51
+    stars_checked_at: "2026-11-30"
+    license: MIT
+    languages: [TypeScript, Rust]
+    status: active
+    listed_at: "2026-11-30"
+    first_public_at: "2026-09-26"
+    notes:
+      en: All 60 commits sampled (1–4 October and 29–30 November 2026) carry a Claude Opus 5.5 or Sonnet 5.5 trailer, and some early commits list Claude as author; the full history was not checked. The harness is recorded as Claude Code because of CLAUDE.md and the commit trailers; the README does not name it. The repository was created in September 2026 and reached Hacker News on 24 November 2026.
+      zh: 抽查了 2026 年 10 月 1–4 日和 11 月 29–30 日的 60 条提交，全部带 Claude Opus 5.5 或 Sonnet 5.5 署名，早期还有提交直接以 Claude 为作者；完整历史没有逐条查。harness 记成 Claude Code 是根据 CLAUDE.md 和提交署名，README 里没有直接写。仓库 2026 年 9 月建立，11 月 24 日上了 Hacker News。
+
+  - id: voyager-os
+    name: Voyager OS
+    summary:
+      en: A bootable 64-bit OS in C and C++ with its own kernel, drivers, GUI desktop, apps, and web engine, which the publisher says Devin wrote entirely; only a prebuilt ISO is published, not the source.
+      zh: 用 C 和 C++ 写的可启动 64 位操作系统，内核、驱动、图形桌面、应用和网页引擎都有。发布者说代码全部由 Devin 写成，但只放出了编译好的 ISO，没有源码。
+    description:
+      en: The README says Voyager OS boots through Limine on BIOS and UEFI, runs in QEMU or from USB on real hardware, and ships a desktop with a file manager, web browser, media player, editors, games, networking, and sound. The repository contains only the ISO, launch scripts for Windows, macOS, and Linux, and the README.
+      zh: 按 README 的说法，Voyager OS 通过 Limine 在 BIOS 和 UEFI 上启动，可以在 QEMU 里跑，也能用 U 盘在真机上启动，自带文件管理器、浏览器、媒体播放器、编辑器、游戏、网络和声音。仓库里只有 ISO、Windows/macOS/Linux 的启动脚本和 README。
+    repo_url: "https://github.com/LetMePlaySong/VOYAGER-OS-AI-MADE-"
+    homepage_url: null
+    article_urls: []
+    harnesses: [custom]
+    models: [unknown]
+    categories: [os, kernel]
+    difficulty: high
+    evidence:
+      - type: author_readme
+        url: "https://github.com/LetMePlaySong/VOYAGER-OS-AI-MADE-"
+        quote: "Every line of code in Voyager OS — kernel, drivers, GUI, apps, web engine — was written by an AI coding agent (Devin, by Cognition) working interactively with a human who supplied the idea and feedback. No human wrote the source."
+        accessed: "2026-11-30"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The README says a human supplied the idea and feedback while working interactively with Devin.
+      zh: README 说人负责出主意和给反馈，跟 Devin 交互着做。
+    verified: unverified
+    stars: 1
+    stars_checked_at: "2026-11-30"
+    license: Unlicense
+    languages: []
+    status: no_public_source
+    listed_at: "2026-11-30"
+    first_public_at: "2026-11-23"
+    notes:
+      en: Devin is recorded as custom because the schema has no Devin harness. The model is not named. Without source code the AI-authorship claim and the feature list cannot be checked; only the ISO can be booted. The publisher's account is anonymous and the repository was created on 23 November 2026.
+      zh: schema 里没有 Devin，所以 harness 记成 custom。没写模型名。没有源码，AI 写的说法和功能列表都没法核实，只能启动 ISO 看看。发布者账号是匿名的，仓库 2026 年 11 月 23 日建立。
