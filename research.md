@@ -298,3 +298,9 @@ npm run preview  # 预览构建结果
 5. 补充 PR 模板与 `good first issue` 级的数据贡献指南；
 6. 若要更强的可验证性，可学习 BitsExplorer，对支持 trailer 的 harness（如 OpenCode）做 commit 扫描；
 7. 再寻 OpenCode / Gemini CLI / DeepSeek Harness 的系统级案例，避免目录过度偏向 Claude/Cursor。
+
+---
+
+## 2026-12-03 补充（Asia/Taipei）
+
+站点定位已放宽：目录不再限定为「系统软件」，改为收录有实质内容、且 agent harness 写了大部分代码、并能用第一方出处核查的软件（应用、工具、库、游戏、驱动等与 kernel/编译器等并列）。仍不做 MissumAI 式的消费应用营收榜；harness 与模型分开建模、每条带可核查来源，这点不变。初版调研下文仍作历史记录，未全文改写。

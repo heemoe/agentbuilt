@@ -14,11 +14,16 @@ const harness: Record<string, { en: string; zh: string }> = {
 };
 
 const category: Record<string, { en: string; zh: string }> = {
+  application: { en: "Application", zh: "应用" },
   compiler: { en: "Compiler", zh: "编译器" },
-  kernel: { en: "Kernel", zh: "内核" },
-  os: { en: "Operating system", zh: "操作系统" },
   database: { en: "Database", zh: "数据库" },
+  driver: { en: "Driver", zh: "驱动" },
   emulator: { en: "Emulator", zh: "模拟器" },
+  game: { en: "Game", zh: "游戏" },
+  kernel: { en: "Kernel", zh: "内核" },
+  library: { en: "Library", zh: "库" },
+  os: { en: "Operating system", zh: "操作系统" },
+  tool: { en: "Tool", zh: "工具" },
   "browser-engine": { en: "Browser engine", zh: "浏览器引擎" },
   "js-engine": { en: "JavaScript engine", zh: "JavaScript 引擎" },
   "gpu-kernel": { en: "GPU kernel", zh: "GPU kernel" },

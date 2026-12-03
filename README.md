@@ -1,6 +1,6 @@
 # What AI Built
 
-A catalog of systems software written mostly by AI coding agents and agent harnesses: kernels, compilers, operating systems, databases, emulators, browser engines, GPU kernels, and TPU kernels.
+A catalog of substantial software written mostly by AI coding agents and agent harnesses: kernels and compilers, and also apps, tools, libraries, games, and drivers when the evidence is there.
 
 Each entry links to a first-party source (author README, official post, paper, or commit trailer). If the only source is a blog post or a paper and no public repository was found, the entry stays in the list and is marked unverified. To add or correct an entry, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 

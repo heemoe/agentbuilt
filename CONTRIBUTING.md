@@ -1,6 +1,6 @@
 # Contributing to What AI Built
 
-What AI Built is a catalog of systems software that an LLM or a coding-agent harness wrote most of: kernels, compilers, databases, emulators, browser engines, GPU/TPU kernels, and similar projects.
+What AI Built is a catalog of substantial software that an LLM or a coding-agent harness wrote most of: kernels, compilers, databases, emulators, browser engines, apps, tools, libraries, games, drivers, and similar work.
 
 English is the default. Simplified Chinese summaries are welcome. A pull request can merge without one.
 
@@ -10,10 +10,10 @@ Include a project when all of these are true:
 
 - A repository, paper, or official announcement can be opened.
 - An agent harness wrote most of the implementation, more than a helper function or two.
-- The work is a mid-to-high difficulty systems project.
+- The work has real substance (not a toy demo, a one-page portfolio site, or a single-bugfix change).
 - There is at least one first-party source: the author's README or blog, an official company or lab post, a paper, or a commit trailer such as `Co-Authored-By`.
 
-Consumer apps, games, and portfolio sites are out of scope. Directories such as MissumAI and vibecodedapps.dev already list those.
+This is not a revenue leaderboard of consumer apps. Directories such as MissumAI and vibecodedapps.dev already cover that angle. What AI Built keeps harness and model separate and links checkable sources for each entry.
 
 ## How entries are marked
 
