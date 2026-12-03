@@ -1,9 +1,9 @@
 import type { en } from "./en";
 
 export const zh: Record<keyof typeof en, string> = {
-  metaDefaultTitle: "What AI Built · agent harness 写出来的系统软件",
+  metaDefaultTitle: "What AI Built · agent harness 写出来的软件",
   metaDefaultDescription:
-    "收录 Claude Code、Codex、Cursor 等 AI agent harness 写出来的内核、编译器、操作系统和数据库。只有博客、没有公开代码的，标成未验证。",
+    "收录 Claude Code、Codex、Cursor 等 AI agent harness 写出来的软件。只有博客、没有公开代码的，标成未验证。",
   navHome: "目录",
   navHarnesses: "按 harness",
   navCompare: "对比",
@@ -11,9 +11,9 @@ export const zh: Record<keyof typeof en, string> = {
   langSwitchLabel: "语言",
   navPrimary: "主导航",
   heroKicker: "目录",
-  heroTitle: "编程 agent 写出来的系统软件。",
+  heroTitle: "编程 agent 写出来的软件。",
   heroLead:
-    "内核、编译器、操作系统、数据库、模拟器、浏览器引擎，还有 GPU kernel 和 TPU kernel。每条都会写上 harness 和模型，并附上 README、文章或论文，出处里说明这是 agent 写的。",
+    "内核、编译器可以收，应用、工具、游戏也可以收，前提是大部分代码是 agent 写的，而且能找到出处。每条都会写上 harness 和模型，并附上 README、文章或论文。",
   filterHarness: "Harness",
   filterModel: "模型",
   filterCategory: "类别",
@@ -58,7 +58,7 @@ export const zh: Record<keyof typeof en, string> = {
   footerRepo: "GitHub",
   footerCopy: "站点名、域名和仓库地址都在 site.config.ts 里。",
   rssTitle: "What AI Built · 新收录的项目",
-  rssDescription: "刚加进目录的系统项目。",
+  rssDescription: "刚加进目录的项目。",
   aboutEvidence:
     "来源和代码都打得开，才算已验证。只有博客或论文、找不到公开仓库的，列表里还留着，但标成未验证。仓库链接、模型名和测试数字都照来源抄，不另外补。要加条目或改错，提一个 PR。",
 };

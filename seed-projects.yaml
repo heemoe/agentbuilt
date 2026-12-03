@@ -998,7 +998,7 @@ projects:
       - "https://news.ycombinator.com/item?id=50541736"
     harnesses: [codex]
     models: [unknown]
-    categories: [other]
+    categories: [driver]
     difficulty: medium
     evidence:
       - type: author_readme
@@ -1017,8 +1017,8 @@ projects:
     status: active
     listed_at: "2026-11-23"
     notes:
-      en: Categorized as other because the schema has no driver category. Supported setup is Windows 10 22H2 x64 or Windows 11 x64 with one USB printer and A4 paper. The model is not named.
-      zh: schema 里没有 driver 分类，所以归到 other。支持的环境是 Windows 10 22H2 x64 或 Windows 11 x64、一台 USB 打印机、A4 纸。没写模型名。
+      en: Supported setup is Windows 10 22H2 x64 or Windows 11 x64 with one USB printer and A4 paper. The model is not named.
+      zh: 支持的环境是 Windows 10 22H2 x64 或 Windows 11 x64、一台 USB 打印机、A4 纸。没写模型名。
 
   - id: rockbox-yp3
     name: Rockbox for the YP3 (rockslop)

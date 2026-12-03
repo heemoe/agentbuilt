@@ -1,7 +1,7 @@
 export const en = {
-  metaDefaultTitle: "What AI Built · systems software written with agent harnesses",
+  metaDefaultTitle: "What AI Built · software written with agent harnesses",
   metaDefaultDescription:
-    "Kernels, compilers, operating systems, and databases written with AI agent harnesses (Claude Code, Codex, Cursor). Blog-only projects are marked unverified.",
+    "A catalog of software written with AI agent harnesses such as Claude Code, Codex, and Cursor. Blog-only projects are marked unverified.",
   navHome: "Catalog",
   navHarnesses: "Harnesses",
   navCompare: "Compare",
@@ -9,9 +9,9 @@ export const en = {
   langSwitchLabel: "Language",
   navPrimary: "Primary",
   heroKicker: "Catalog",
-  heroTitle: "Systems projects written with coding agents.",
+  heroTitle: "Software written with coding agents.",
   heroLead:
-    "Kernels, compilers, operating systems, databases, emulators, browser engines, GPU kernels, and TPU kernels. Each entry names the harness and the model, and links the README, post, or paper that says an agent wrote it.",
+    "Kernels and compilers are here, and so are apps, tools, and games, as long as an agent wrote most of the work and we can point to a source that says so. Each entry names the harness and the model, and links the README, post, or paper.",
   filterHarness: "Harness",
   filterModel: "Model",
   filterCategory: "Category",
@@ -58,7 +58,7 @@ export const en = {
   footerRepo: "GitHub",
   footerCopy: "Site name, domain, and repository URL are in site.config.ts.",
   rssTitle: "What AI Built · new entries",
-  rssDescription: "Systems projects just added to the catalog.",
+  rssDescription: "Projects just added to the catalog.",
   aboutEvidence:
     "Verified means we can open a first-party source and the code. A blog post or paper with no public repository stays in the list and is marked unverified. Repo URLs, model names, and benchmark numbers are copied from the source. Add or fix an entry with a pull request.",
 };
