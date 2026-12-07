@@ -1233,3 +1233,76 @@ projects:
     notes:
       en: Devin is recorded as custom because the schema has no Devin harness. The model is not named. Without source code the AI-authorship claim and the feature list cannot be checked; only the ISO can be booted. The publisher's account is anonymous and the repository was created on 23 November 2026.
       zh: schema 里没有 Devin，所以 harness 记成 custom。没写模型名。没有源码，AI 写的说法和功能列表都没法核实，只能启动 ISO 看看。发布者账号是匿名的，仓库 2026 年 11 月 23 日建立。
+
+  - id: lastpng
+    name: LastPNG
+    summary:
+      en: A high-performance lossless PNG encoder in Rust, with a C API and a Pillow plugin, which the author describes as vibe-coded; 42 of 44 commits are co-authored by OpenAI Codex.
+      zh: 用 Rust 写的高性能无损 PNG 编码器，带 C API 和 Pillow 插件。作者称这是 vibe-coded 的作品；44 个提交里有 42 个带有 OpenAI Codex 的共同作者署名。
+    description:
+      en: LastPNG offers six compression levels, automatic palette, bit-depth and color-type selection, and SIMD filtering (NEON, SSE4.1, AVX2). The author benchmarks it on a 4,079-image, 1 GB corpus on an Apple M4 Pro; the README reports that the fastest preset reaches 4.34 GB/s on one M4 Pro core, that level 2 is nearly 16× as fast as libpng with zlib at level 6 at comparable size, and that level 3 is about 11× faster than libpng with zlib-ng at level 9 while producing roughly 6% smaller files. It is published on crates.io and PyPI as lastpng.
+      zh: LastPNG 有六档压缩、会自动选择调色板、位深和颜色类型，过滤用了 SIMD（NEON、SSE4.1、AVX2）。作者在一台 Apple M4 Pro 上用 4,079 张、共 1 GB 的图集做基准测试；README 写最快档在单核 M4 Pro 上达到 4.34 GB/s，第 2 档在体积接近的情况下比 libpng+zlib 第 6 档快近 16 倍，第 3 档比 libpng+zlib-ng 第 9 档大约快 11 倍，文件还小约 6%。已发布到 crates.io 和 PyPI，包名 lastpng。
+    repo_url: "https://github.com/homm/lastpng"
+    homepage_url: "https://crates.io/crates/lastpng"
+    article_urls: []
+    harnesses: [codex]
+    models: [unknown]
+    categories: [library]
+    difficulty: high
+    evidence:
+      - type: official_repo
+        url: "https://github.com/homm/lastpng"
+        quote: "A vibe-coded, blazingly fast PNG compressor"
+        accessed: "2026-12-07"
+      - type: commit_trailer
+        url: "https://github.com/homm/lastpng/commit/8f905975bbb09bf99bc07f329e7fa85644de09b4"
+        quote: "Co-authored-by: Codex <codex@openai.com>"
+        accessed: "2026-12-07"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The crate and GitHub descriptions call the project vibe-coded. 42 of 44 commits carry a Codex co-author trailer; the two without it are the initial "first impression" commit and a merge commit for the CI pull request. The model used with Codex is not named.
+      zh: crate 和 GitHub 简介都写这是 vibe-coded 的项目。44 个提交里有 42 个带 Codex 共同作者署名；没有署名的两个是最初的 “first impression” 提交和合并 CI 拉取请求的提交。没写 Codex 用的是哪个模型。
+    verified: commit_attribution
+    stars: 16
+    stars_checked_at: "2026-12-07"
+    license: MIT
+    languages: [Rust, Python, C]
+    status: active
+    listed_at: "2026-12-07"
+    first_public_at: "2026-11-29"
+
+  - id: popka-linux-nothing-phone
+    name: Popka Linux for the Nothing Phone (1)
+    summary:
+      en: A real Linux phone on a Nothing Phone (1), with a custom shell on postmarketOS/Nura and mainline drivers, which the author says was written entirely by Claude Opus 5.5 and Fable 5.2 while he tested it on the device.
+      zh: 在 Nothing Phone (1) 上跑的真 Linux 手机系统，底层是 postmarketOS/Nura 和 mainline 驱动，外壳是作者自己的。作者说代码全部由 Claude Opus 5.5 和 Fable 5.2 写成，他自己在真机上测试。
+    description:
+      en: The author writes that the phone arrived on 1 December 2026 and was running Linux and his shell a day later. The shell boots on the device at 120 Hz with touch, an always-on display, settings, Wi-Fi and Bluetooth status, a pinch-to-zoom gallery, a Chromium-based (Qt WebEngine) browser, and still photos from all three cameras. System updates with rollback are built into the shell, and a patched kernel holds charge at 45–55% when the phone is left on the cable. Sound, calls, vibration and fingerprint unlock are not working yet. The repository includes English and Russian install guides.
+      zh: 作者写手机是 2026 年 12 月 1 日到手的，第二天就已经在跑 Linux 和他的外壳。外壳在真机上启动，120 Hz 触控，有息屏显示、设置、Wi-Fi 和蓝牙状态、可捏合缩放的相册、基于 Chromium（Qt WebEngine）的浏览器，三颗摄像头都能拍照。外壳里带系统更新和回滚，还有一份打过补丁的内核，让插着充电线的手机电量维持在 45–55%。声音、电话、振动和指纹都还不能用。仓库里有英文和俄文安装说明。
+    repo_url: "https://github.com/PopaSpinka/PopkaLinuxNothingPhone"
+    homepage_url: "https://www.youtube.com/@PopaSpinka"
+    article_urls: []
+    harnesses: [unknown]
+    models: [claude-opus-5.5, claude-fable-5.2]
+    categories: [os, application]
+    difficulty: high
+    evidence:
+      - type: author_readme
+        url: "https://github.com/PopaSpinka/PopkaLinuxNothingPhone"
+        quote: "I am a vibe coder. I do not understand code. Everything here is written by Claude from Anthropic (Opus 5.5 and Fable 5.2). I describe what I want, the AI writes it, I test it on the real phone."
+        accessed: "2026-12-07"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The author says he does not understand code. He describes what he wants and tests on the phone; the models write the code. The README does not name a coding-agent harness, so the harness is recorded as unknown.
+      zh: 作者说自己看不懂代码，负责说出想要什么并在手机上测试，代码由模型来写。README 没有写用的是哪个 coding-agent harness，所以 harness 记成 unknown。
+    verified: author_claimed
+    stars: 8
+    stars_checked_at: "2026-12-07"
+    license: MIT
+    languages: [C++]
+    status: active
+    listed_at: "2026-12-07"
+    first_public_at: "2026-12-02"
+    notes:
+      en: This is an early port. The custom work is the shell, device integration, and a kernel patch for battery hold; the base system is Nura (postmarketOS) with mainline drivers. Calls and sound are not working yet.
+      zh: 这还是早期移植。自己做的部分是外壳、设备适配，以及为保电量打的内核补丁；底系统是 Nura（postmarketOS）和 mainline 驱动。电话和声音都还不能用。
