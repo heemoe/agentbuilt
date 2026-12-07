@@ -1306,3 +1306,225 @@ projects:
     notes:
       en: This is an early port. The custom work is the shell, device integration, and a kernel patch for battery hold; the base system is Nura (postmarketOS) with mainline drivers. Calls and sound are not working yet.
       zh: 这还是早期移植。自己做的部分是外壳、设备适配，以及为保电量打的内核补丁；底系统是 Nura（postmarketOS）和 mainline 驱动。电话和声音都还不能用。
+
+  - id: loot-hole
+    name: Loot Hole
+    summary:
+      en: A first-person yard-digging game that ships on browser, Steam, mobile, and VR platforms, which the author says he built alone while AI models wrote most of the code in Claude Code sessions over 55 days.
+      zh: 第一人称在自家院子里挖洞的游戏，已上架浏览器、Steam、手机和 VR。作者说独自一人开发，55 天里大部分代码由 AI 模型在 Claude Code 会话里写出。
+    description:
+      en: The author's post says Loot Hole started on 25 September 2026 as a small WebGPU page and reached Steam Early Access on 19 November. A shared Rust core handles terrain, digging, economy, saves, and co-op; three.js draws the browser build and wgpu draws native targets. The write-up credits Claude Opus 5.5 on high effort for most implementation, with review passes by GPT-6.1 Sol and occasional sessions with Claude Fable 5.2 and GPT-6 Astra. No public source repository was found; the author's GitHub account is https://github.com/VoxelBoy.
+      zh: 作者文章写，Loot Hole 2026 年 9 月 25 日从小小的 WebGPU 页面起步，11 月 19 日进入 Steam 抢先体验。共享 Rust 核心负责地形、挖掘、经济、存档和联机；浏览器用 three.js 绘制，原生平台用 wgpu。文章把大部分实现归功于高投入模式下的 Claude Opus 5.5，并由 GPT-6.1 Sol 做多轮审查，偶发使用 Claude Fable 5.2 和 GPT-6 Astra。未找到公开源码仓库；作者 GitHub 为 https://github.com/VoxelBoy。
+    repo_url: null
+    homepage_url: "https://yilmazkiymaz.com/"
+    article_urls:
+      - "https://saltedcaramelgames.com/blog/loot-hole-rust-threejs-wgpu/"
+    harnesses: [claude-code, codex]
+    models: [claude-opus-5.5, claude-fable-5.2, gpt-6.1-sol, gpt-6-astra]
+    categories: [game]
+    difficulty: high
+    evidence:
+      - type: author_blog
+        url: "https://saltedcaramelgames.com/blog/loot-hole-rust-threejs-wgpu/"
+        quote: "I built it alone, with AI models writing most of the code, which took tooling of its own."
+        accessed: "2026-12-07"
+      - type: author_blog
+        url: "https://saltedcaramelgames.com/blog/loot-hole-rust-threejs-wgpu/"
+        quote: "I designed the game and made the decisions; the models wrote most of the code, and I reviewed it."
+        accessed: "2026-12-07"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The author designed the game, made decisions, and reviewed model output. The post also says Claude Code transcripts recorded about 139,000 model calls from roughly 3,300 prompts, plus 161 Codex runs for reviews.
+      zh: 作者负责游戏设计、做决策、审查模型产出。文章还写 Claude Code 会话记录约有 139,000 次模型调用（来自大约 3,300 条提示），另有 161 次 Codex 运行用于审查。
+    verified: official_claim_no_source
+    stars: null
+    stars_checked_at: "2026-12-07"
+    license: null
+    languages: []
+    status: no_public_source
+    listed_at: "2026-12-07"
+    first_public_at: "2026-09-25"
+    notes:
+      en: Shipped builds are on Steam, Playgama, Google Play, the App Store, and Kongregate per the post; source remains unpublished. Codex is listed for review runs named in the post, not as the primary implementation harness.
+      zh: 文章写已发布到 Steam、Playgama、Google Play、App Store 和 Kongregate；源码仍未公开。codex 仅因文中点名的审查运行而列入，不是主要实现用的 harness。
+
+  - id: ix
+    name: IX
+    summary:
+      en: A Plan 9-inspired computer system as small, readable OCaml programs (kernel, compilers, shell, editors, windowing, browser, and more) that boots on Raspberry Pi, which the author says is mostly written by Claude in Claude Code.
+      zh: 受 Plan 9 启发的整套计算机系统，拆成小而可读的 OCaml 程序（内核、编译器、shell、编辑器、窗口系统、浏览器等），能在树莓派上引导。作者称大部分代码由 Claude 在 Claude Code 里写出。
+    description:
+      en: IX follows Plan 9's program set in two sizes (m-IX mini reimplementations and t-IX tiny redesigns). The README lists about 170,400 lines for m-IX and 34,100 for t-IX, with real ARM binaries, a kernel that boots a Raspberry Pi, and in-browser demos. The "Who wrote it" section says IX is mostly written by Claude under the author's direction, and that the project started on 2026-09-21.
+      zh: IX 按 Plan 9 的程序集拆成两套规模（m-IX 迷你复刻版与 t-IX 微型改版）。README 统计 m-IX 约 170,400 行、t-IX 约 34,100 行，能生成真实 ARM 二进制、在树莓派上引导内核，并有浏览器里可跑的演示。「Who wrote it」一节写 IX 主要由 Claude 在作者指导下编写，项目始于 2026-09-21。
+    repo_url: "https://github.com/aryx/IX"
+    homepage_url: "https://aryx.github.io/IX/"
+    article_urls: []
+    harnesses: [claude-code]
+    models: [unknown]
+    categories: [os, kernel, compiler]
+    difficulty: very-high
+    evidence:
+      - type: author_readme
+        url: "https://github.com/aryx/IX"
+        quote: "Most of IX's code is written by an AI (see Who wrote it), but it starts from designs made by people (Plan 9's, xv6's, xix's)"
+        accessed: "2026-12-07"
+      - type: author_readme
+        url: "https://github.com/aryx/IX#who-wrote-it"
+        quote: "IX is mostly written by Claude (Anthropic's AI, in Claude Code), under my direction: I choose the design and review the code, and Claude writes most of the lines, for people to read"
+        accessed: "2026-12-07"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The author (Yoann Padioleau) sets designs drawn from Plan 9, xv6, and his xix work, reviews code, and publishes verbatim prompts in docs/yoann_notes/prompt-history.md. The README does not name a specific Claude model version.
+      zh: 作者 Yoann Padioleau 定下来自 Plan 9、xv6 和他 xix 工作的设计、审查代码，并在 docs/yoann_notes/prompt-history.md 公开逐字提示。README 未写明具体 Claude 模型版本。
+    verified: author_claimed
+    stars: 14
+    stars_checked_at: "2026-12-07"
+    license: LGPL-2.1
+    languages: [OCaml, C, Assembly]
+    status: active
+    listed_at: "2026-12-07"
+    first_public_at: "2026-09-21"
+
+  - id: tinymonos
+    name: TinyMonOS
+    summary:
+      en: A from-scratch x86 OS with its own boot loader, tinyfs filesystem, shell, scripting language, compiler, and self-hosted toolchain, which the README and paper say Claude Code wrote with no human-written source.
+      zh: 从零写的 x86 操作系统，自有两阶段引导、tinyfs 文件系统、shell、脚本语言、编译器以及自托管工具链。README 和论文称由 Claude Code 编写，没有人类手写源码。
+    description:
+      en: TinyMonOS boots in QEMU/KVM with a single-tasking monolithic kernel (no scheduler or IRQs after boot). The README states that Claude, working as a coding agent in Claude Code, wrote every line while the human set goals and wrote no code, and that every OS and toolchain source line in the repository was written for this project. The arXiv paper reports one Claude Code session using claude-sonnet-5 from an empty repository, with transcripts and oracle-run details published alongside the code.
+      zh: TinyMonOS 在 QEMU/KVM 中引导，内核为单任务单体设计（启动后无调度器、无 IRQ）。README 写 Claude 以 Claude Code 中的 coding agent 身份写出每一行，人只定目标、不写代码，仓库里 OS 与工具链的每一行源码都为该项目而写。arXiv 论文记录一次使用 claude-sonnet-5 的 Claude Code 会话，从空仓库起步，并随代码发布会话记录与 oracle 运行细节。
+    repo_url: "https://github.com/monperrus/TinyMonOS"
+    homepage_url: "https://monperrus.github.io/boot-to-claude-website"
+    article_urls:
+      - "https://arxiv.org/abs/2611.38658"
+      - "https://github.com/monperrus/boot-to-claude-paper"
+    harnesses: [claude-code]
+    models: [claude-sonnet-5]
+    categories: [os, kernel, compiler]
+    difficulty: very-high
+    evidence:
+      - type: author_readme
+        url: "https://github.com/monperrus/TinyMonOS"
+        quote: "An operating system entirely written by AI, built by a compiler entirely written by AI. Claude, working as a coding agent in Claude Code, wrote every line; the human set the goals and wrote no code."
+        accessed: "2026-12-07"
+      - type: paper
+        url: "https://arxiv.org/abs/2611.38658"
+        quote: "The human author gave one Claude Code agent (claude-sonnet-5) a goal and an empty repository, and let it work."
+        accessed: "2026-12-07"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The human operator set goals and answered a few questions; the paper notes all but two of 23 commits were by the agent, with one human-committed ten-line Makefile counted as committed but not written by the human.
+      zh: 操作者设定目标并回答少量问题；论文写 23 次提交里除两次外都由 agent 提交，其中一次人提交了十行 Makefile，但算作提交而非手写代码。
+    verified: author_claimed
+    stars: 5
+    stars_checked_at: "2026-12-07"
+    license: null
+    languages: [C, Assembly]
+    status: research
+    listed_at: "2026-12-07"
+    first_public_at: "2026-10-03"
+
+  - id: notreal-os
+    name: notreal.OS
+    summary:
+      en: A phone software layer for the Nothing Phone (1) on postmarketOS and Phosh with many GTK4 apps, shell chrome, themes, and device fixes, which the README says was built with Claude Code on the phone in about ten days.
+      zh: 面向 Nothing Phone (1) 的手机软件层，底层 postmarketOS 与 Phosh，附带大量 GTK4 应用、外壳、主题和设备修复。README 称约十天内在手机上与 Claude Code 一起构建。
+    description:
+      en: The repository bundles Python + GTK4/libadwaita apps (camera, mail, chat, maps, player, and others), shell integrations such as gestures and themes, Spacewar hardware fixes, and PC-side services reached over Tailscale. The joystick launcher that replaces the Phosh app grid is closed source and not in this repo. This is separate from the Popka Linux Nothing Phone port already listed in the catalog.
+      zh: 仓库包含 Python + GTK4/libadwaita 应用（相机、邮件、聊天、地图、播放器等）、外壳手势与主题、Spacewar 硬件修复，以及经 Tailscale 连接的家庭 PC 服务。替代 Phosh 应用网格的摇杆启动器为闭源，不在本仓库。与本目录已收录的 Popka Linux Nothing Phone 移植为不同项目。
+    repo_url: "https://github.com/notrealOS/NotrealOS"
+    homepage_url: "https://graphographics.com"
+    article_urls: []
+    harnesses: [claude-code]
+    models: [unknown]
+    categories: [os, application]
+    difficulty: high
+    evidence:
+      - type: author_readme
+        url: "https://github.com/notrealOS/NotrealOS"
+        quote: "The apps, the shell and the hardware fixes in this repo were built together with Claude Code, on the phone itself, in about ten days."
+        accessed: "2026-12-07"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The author describes an experimental daily-driver phone; the README does not say whether he typed code himself or only directed Claude Code. The model name is not stated.
+      zh: 作者称这是实验性的日常用手机；README 未说明自己是否手写代码，还是只指挥 Claude Code。未写明模型名。
+    verified: author_claimed
+    stars: 3
+    stars_checked_at: "2026-12-07"
+    license: GPL-3.0-or-later
+    languages: [Python]
+    status: active
+    listed_at: "2026-12-07"
+    first_public_at: "2026-10-18"
+    notes:
+      en: Base system is postmarketOS with Phosh; custom apps, shell assets in-repo, and Spacewar fixes are the agent-built work called out in the README. Do not merge with popka-linux-nothing-phone.
+      zh: 底系统是 postmarketOS 与 Phosh；README 点名的 agent 构建部分是自研应用、仓库内外壳资源与 Spacewar 修复。不要与 popka-linux-nothing-phone 合并。
+
+  - id: shuttle-browser
+    name: Shuttle
+    summary:
+      en: A Chromium fork for AI agents with a built-in MCP server, per-agent storage partitions, and sessions as tab groups, which the lead maintainer says was mostly written by Claude Code in fork commits over two weeks.
+      zh: 面向 AI agent 的 Chromium 分支，内置 MCP 服务器、按 agent 隔离的存储分区，以及以标签组呈现的会话。主要维护者称约两周内的分支提交大部分由 Claude Code 写出。
+    description:
+      en: Shuttle removes large parts of Chromium, adds chrome/browser/shuttle/ (agent identities, built-in MCP at the DevTools port, per-session CDP, and bundled page tools), and ships macOS and Linux packages. The public README documents agent features and build tooling but does not claim AI authorship; the maintainer's r/ClaudeCode post describes about 43 fork commits over two weeks, mostly written by Claude Code, with five agents (mostly Opus 5.5 and Fable 5.1) across three devices.
+      zh: Shuttle 裁掉 Chromium 大量组件，加入 chrome/browser/shuttle/（agent 身份、DevTools 端口上的内置 MCP、按会话的 CDP、捆绑的页面工具），并发布 macOS 与 Linux 安装包。公开 README 介绍 agent 特性与构建工具，但未声明 AI 编写；维护者在 r/ClaudeCode 帖中写约两周内约 43 个分支提交，大部分由 Claude Code 完成，五路 agent（多为 Opus 5.5 与 Fable 5.1）跨三台设备协作。
+    repo_url: "https://github.com/shuttle-browser/shuttle"
+    homepage_url: "https://www.shuttlebrowser.com"
+    article_urls: []
+    harnesses: [claude-code]
+    models: [claude-opus-5.5, claude-fable-5.1]
+    categories: [browser-engine]
+    difficulty: very-high
+    evidence:
+      - type: official_social
+        url: "https://www.reddit.com/r/ClaudeCode/comments/1x7a60f/i_forked_chromium_with_claude_code_to_solve_my/"
+        quote: "~43 fork commits over two weeks, mostly written by Claude Code."
+        accessed: "2026-12-07"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: Tobias Strebitzer (lead maintainer, posting as u/sabotizer) describes review and merge work on additions such as the MCP server and removal batches, with adversarial reviews before commits. Chromium upstream mass is still human-maintained; only Shuttle's fork commits are claimed as agent-written.
+      zh: 主要维护者 Tobias Strebitzer（Reddit 账号 u/sabotizer）写自己对 MCP 服务器与裁剪批次等新增部分做审查与合并，提交前还有对抗式审查。Chromium 上游主体仍由人维护；仅分支提交声称为 agent 所写。
+    verified: author_claimed
+    stars: 85
+    stars_checked_at: "2026-12-07"
+    license: BSD-3-Clause
+    languages: [C++]
+    status: active
+    listed_at: "2026-12-07"
+    first_public_at: "2026-10-05"
+    notes:
+      en: This entry is shuttle-browser/shuttle only, not shuttle.dev, shuttle.codes, or loomhand/shuttle. The root README was checked on 2026-12-07 and has no AI-authorship statement; evidence is the maintainer's first-party Reddit post.
+      zh: 本条仅指 shuttle-browser/shuttle，不是 shuttle.dev、shuttle.codes 或 loomhand/shuttle。2026-12-07 核对的根 README 无 AI 编写声明；证据来自维护者本人的 Reddit 帖。
+
+  - id: jpeg-by-claude-code
+    name: JPEG decoder (jpeg_by_claude_code)
+    summary:
+      en: Open-source JPEG baseline decoder ASIC RTL plus a broad ISO/IEC 10918-1 C reference model, which the README says was built with Claude Code and verified against libjpeg-turbo.
+      zh: 开源 JPEG 基线解码器 ASIC RTL，以及覆盖更广 ISO/IEC 10918-1 的 C 参考模型。README 称由 Claude Code 构建，并对照 libjpeg-turbo 验证。
+    description:
+      en: The RTL top jpeg_axi_top targets ASAP7 7.5T at 600 MHz (reported WNS +339 ps) with AXI4-Lite CSR and AXI4-Stream pixel output. The C model regressions claim 2,329/2,329 vectors bit-exact to libjpeg-turbo, with Verilator differential tests on the RTL. The repository bundles Yosys synthesis scripts, vector generators, and phase reports under docs/reports/.
+      zh: RTL 顶层 jpeg_axi_top 面向 ASAP7 7.5T、600 MHz（README 写 WNS +339 ps），带 AXI4-Lite 寄存器与 AXI4-Stream 像素输出。C 模型回归声称 2,329/2,329 向量与 libjpeg-turbo 逐位一致，RTL 侧有 Verilator 差分测试。仓库含 Yosys 综合脚本、向量生成器及 docs/reports/ 下的阶段报告。
+    repo_url: "https://github.com/healthyjackie-ops/jpeg_by_claude_code"
+    homepage_url: null
+    article_urls: []
+    harnesses: [claude-code]
+    models: [unknown]
+    categories: [library, other]
+    difficulty: high
+    evidence:
+      - type: author_readme
+        url: "https://github.com/healthyjackie-ops/jpeg_by_claude_code"
+        quote: "Built with Claude Code and Yosys + ABC + Verilator + OpenROAD tooling."
+        accessed: "2026-12-07"
+    human_involvement: unknown
+    human_involvement_notes:
+      en: The README credits Claude Code for authorship of the Verilog, C++, Python, and documentation in the repository but does not describe a human operator's role or name a model version.
+      zh: README 将仓库中的 Verilog、C++、Python 与文档归功于 Claude Code，但未说明人的参与方式，也未写模型版本。
+    verified: author_claimed
+    stars: 2
+    stars_checked_at: "2026-12-07"
+    license: null
+    languages: [Verilog, C, Python, C++]
+    status: active
+    listed_at: "2026-12-07"
+    first_public_at: "2026-04-19"
