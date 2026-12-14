@@ -1528,3 +1528,150 @@ projects:
     status: active
     listed_at: "2026-12-07"
     first_public_at: "2026-04-19"
+
+  - id: claude-nes
+    name: claude-nes
+    summary:
+      en: A cycle-accurate NES and Famicom emulator written from scratch in Rust, which the README says AI wrote in one night; Claude designed the architecture and wrote the CPU, PPU and timing, and Codex wrote the APU, most mappers and the front ends.
+      zh: 用 Rust 从零写的周期级精确 NES / Famicom 模拟器。README 称由 AI 在一夜之间写出：Claude 设计架构并写了 CPU、PPU 和时序，Codex 写了 APU、大部分 mapper 和前端。
+    description:
+      en: "The repository was created on 2026-12-08, and v0.1.0 was frozen about 10 hours 53 minutes later as the one-night version. The README reports 8991/8991 nestest CPU log lines including cycle counts, 147/147 AccuracyCoin tests, 227/227 scored test ROMs, and 1,921 of 1,933 licensed cartridges reaching a correct screen. It supports 120 mappers and the Famicom Disk System, with desktop builds and a WebAssembly player. Sampled commits carry the trailer Co-Authored-By: Claude Opus 5.5. The README names Claude and Codex but does not name the Claude front-end harness, so that harness is recorded as unknown."
+      zh: "仓库创建于 2026-12-08，约 10 小时 53 分钟后冻结的 v0.1.0 被标为一夜版本。README 写 nestest CPU 日志 8991/8991（含周期计数）、AccuracyCoin 147/147、计分测试 ROM 227/227，以及 1,933 个授权卡带中有 1,921 个能画出正确画面。支持 120 个 mapper 和 Famicom Disk System，有桌面版和 WebAssembly 播放器。抽查到的提交带有 Co-Authored-By: Claude Opus 5.5 署名。README 写了 Claude 和 Codex，但没写 Claude 用的是哪个前端 harness，因此该 harness 记为 unknown。"
+    repo_url: "https://github.com/congyuemao/claude-nes"
+    homepage_url: "https://congyuemao.github.io/claude-nes/"
+    article_urls: []
+    harnesses: [codex, unknown]
+    models: [claude-opus-5.5]
+    categories: [emulator]
+    difficulty: high
+    evidence:
+      - type: author_readme
+        url: "https://github.com/congyuemao/claude-nes"
+        quote: "A cycle-accurate NES / Famicom emulator, written from scratch in Rust by AI, in one night."
+        accessed: "2026-12-14"
+      - type: commit_trailer
+        url: "https://github.com/congyuemao/claude-nes/commit/43ccfde3165be4f9a262bf6da3ab1a596c607661"
+        quote: "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+        accessed: "2026-12-14"
+    human_involvement: unknown
+    human_involvement_notes:
+      en: The README says every change was gated on test ROMs, but it does not describe the human operator's role.
+      zh: README 写每次改动都以测试 ROM 为门槛，但没有说明人的参与方式。
+    verified: commit_attribution
+    stars: 0
+    stars_checked_at: "2026-12-14"
+    license: MIT
+    languages: [Rust]
+    status: active
+    listed_at: "2026-12-14"
+    first_public_at: "2026-12-08"
+
+  - id: tapedaw
+    name: TapeDAW
+    summary:
+      en: A Windows x64 eight-track cassette-style recorder and DAW built with JUCE, whose README says OpenAI Codex implemented the code while Jack Minor designed and tested it and made most of the GUI artwork.
+      zh: 用 JUCE 做的 Windows x64 八轨卡带式录音机和 DAW。README 写代码由 OpenAI Codex 实现，Jack Minor 负责设计和测试，并制作了大部分界面图形。
+    description:
+      en: TapeDAW records in stereo, overdubs in real time, bounces tracks, and mixes through a cassette-style desk with varispeed, tape coloration, and a three-unit effects rack. The GitHub description says it was coded entirely with ChatGPT Codex. The repository was created on 2026-12-11 and published releases 1.0.0 and 1.5.0. The Codex model is not named.
+      zh: TapeDAW 可立体声录音、实时叠录、并轨，并通过带变速、磁带染色和三台效果器的卡带式调音台混音。GitHub 简介写它完全由 ChatGPT Codex 编写。仓库创建于 2026-12-11，已发布 1.0.0 和 1.5.0。没有写 Codex 用的模型。
+    repo_url: "https://github.com/tinmadetongs/TapeDAW"
+    homepage_url: null
+    article_urls: []
+    harnesses: [codex]
+    models: [unknown]
+    categories: [application]
+    difficulty: medium
+    evidence:
+      - type: author_readme
+        url: "https://github.com/tinmadetongs/TapeDAW"
+        quote: "OpenAI Codex implemented the code and assisted with parts of the interface."
+        accessed: "2026-12-14"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The README says Jack Minor designed and tested TapeDAW and created most of its GUI artwork, and that OpenAI Codex implemented the code and assisted with parts of the interface.
+      zh: README 写 Jack Minor 设计并测试了 TapeDAW，制作了大部分界面图形；代码由 OpenAI Codex 实现，界面也有一部分由它协助完成。
+    verified: author_claimed
+    stars: 0
+    stars_checked_at: "2026-12-14"
+    license: AGPL-3.0
+    languages: [C++]
+    status: active
+    listed_at: "2026-12-14"
+    first_public_at: "2026-12-11"
+
+  - id: acemd-engine
+    name: ACEMD Engine
+    summary:
+      en: A molecular dynamics engine for NVIDIA GPUs, which the README and the authors' paper say was written by AI coding agents, and which the paper reports is faster than OpenMM on the tested solvated proteins.
+      zh: 面向 NVIDIA GPU 的分子动力学引擎。README 和作者论文都写它由 AI coding agent 写成；论文称在测试的溶剂化蛋白上比 OpenMM 更快。
+    description:
+      en: The paper "AI agents write the fastest GPU molecular dynamics engine" (arXiv:2612.15283, 9 December 2026) says groups of up to 20 agents, starting from the 2009 ACEMD source, wrote ACEMD Engine in about 49 hours, and that a verifier the agents could not modify accepted a version only if its physics checks passed. The README reports 3.8 to 4.4 times the speed of OpenMM in single precision on solvated proteins of 24,000 to 70,000 atoms. The repository was created on 2026-11-27 and the paper was added on 2026-12-09. The sources invite Claude Code, Codex, or another agent for later contributions, but they do not name the harness or model that wrote the engine, so both are recorded as unknown.
+      zh: 论文 “AI agents write the fastest GPU molecular dynamics engine”（arXiv:2612.15283，2026 年 12 月 9 日）写，最多 20 个 agent 一组，从 2009 年的 ACEMD 源码出发，大约 49 小时写出 ACEMD Engine；agent 改不了的验证器只接受通过物理检查的版本。README 写在 24,000 到 70,000 个原子的溶剂化蛋白上，单精度速度是 OpenMM 的 3.8 到 4.4 倍。仓库创建于 2026-11-27，论文于 2026-12-09 加入仓库。材料邀请之后用 Claude Code、Codex 或其他 agent 继续贡献，但没有写最初写这个引擎的 harness 和模型，因此都记为 unknown。
+    repo_url: "https://github.com/acellera/acemd-engine"
+    homepage_url: null
+    article_urls:
+      - "https://arxiv.org/abs/2612.15283"
+    harnesses: [unknown]
+    models: [unknown]
+    categories: [other]
+    difficulty: high
+    evidence:
+      - type: author_readme
+        url: "https://github.com/acellera/acemd-engine"
+        quote: "A molecular dynamics engine for NVIDIA GPUs, written by AI coding agents and open under the MIT license."
+        accessed: "2026-12-14"
+      - type: paper
+        url: "https://arxiv.org/abs/2612.15283"
+        quote: "groups of up to 20 agents working in parallel wrote a GPU engine, ACEMD Engine, in about 49 hours of elapsed time"
+        accessed: "2026-12-14"
+    human_involvement: autonomous_multi_agent
+    human_involvement_notes:
+      en: The paper describes groups of up to 20 agents working in parallel, with acceptance decided by a verifier the agents could not modify. It does not quantify how much of the result humans edited by hand.
+      zh: 论文写最多 20 个 agent 并行工作，是否接受由 agent 改不了的验证器决定。没有量化人手工改了多少。
+    verified: author_claimed
+    stars: 30
+    stars_checked_at: "2026-12-14"
+    license: MIT
+    languages: [CUDA]
+    status: active
+    listed_at: "2026-12-14"
+    first_public_at: "2026-11-27"
+    notes:
+      en: The repository predates this scan window; the paper and the Hacker News submission fall inside the window that starts after the 2026-12-07 scan.
+      zh: 仓库早于本次扫描窗口；论文和 Hacker News 提交落在 2026-12-07 扫描之后的窗口内。
+
+  - id: volang
+    name: vo
+    summary:
+      en: A small statically typed language for backend network services, whose README says it was written by AI coding agents and reviewed by people, with a freestanding C toolchain covering the compiler, virtual machine and garbage collector.
+      zh: 面向后端网络服务的小型静态类型语言。README 称由 AI coding agent 写成、由人审查。工具链是不依赖 libc 的 C，包括编译器、虚拟机和垃圾回收。
+    description:
+      en: The README describes effects declared on every function, record and replay of requests, and a freestanding C toolchain of about 60,000 lines with no libc, building on Linux x86-64, ARM64 and RISC-V 64. The repository was created on 2026-11-15 and was posted to Hacker News as Show HN on 2026-12-07. The README does not name the harness or the model, so both are recorded as unknown.
+      zh: README 写每个函数都声明效果，请求可以记录和重放；工具链是约 60,000 行、不依赖 libc 的 C，可在 Linux x86-64、ARM64 和 RISC-V 64 上构建。仓库创建于 2026-11-15，2026-12-07 以 Show HN 发到 Hacker News。README 没有写 harness 和模型，因此都记为 unknown。
+    repo_url: "https://github.com/d4n-larsson/volang"
+    homepage_url: "https://d4n-larsson.github.io/volang/"
+    article_urls: []
+    harnesses: [unknown]
+    models: [unknown]
+    categories: [compiler]
+    difficulty: high
+    evidence:
+      - type: author_readme
+        url: "https://github.com/d4n-larsson/volang"
+        quote: "written by AI coding agents and reviewed by people"
+        accessed: "2026-12-14"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The README says the language was written by AI coding agents and reviewed by people.
+      zh: README 写这门语言由 AI coding agent 写成，并由人审查。
+    verified: author_claimed
+    stars: 2
+    stars_checked_at: "2026-12-14"
+    license: MIT
+    languages: [C]
+    status: active
+    listed_at: "2026-12-14"
+    first_public_at: "2026-11-15"
+    notes:
+      en: The repository predates this scan window; the Show HN post on 2026-12-07 is inside the window after the previous scan.
+      zh: 仓库早于本次扫描窗口；2026-12-07 的 Show HN 在上次扫描之后的窗口内。
