@@ -1675,3 +1675,81 @@ projects:
     notes:
       en: The repository predates this scan window; the Show HN post on 2026-12-07 is inside the window after the previous scan.
       zh: 仓库早于本次扫描窗口；2026-12-07 的 Show HN 在上次扫描之后的窗口内。
+
+  - id: buttersim
+    name: ButterSim
+    summary:
+      en: A hardware-software platform for accelerating RTL simulation with a custom dataflow compiler, 256-worker multi-tile SystemVerilog RTL, and a cycle-accurate virtual platform, which the author says was built almost entirely with Google's Gemini models under his supervision and test-first verification.
+      zh: 用于加速 RTL 仿真的软硬件平台，包含自定义数据流编译器、256 worker 多 tile SystemVerilog RTL 和周期精确虚拟平台。作者称几乎整个代码库都是在他的监督和 test-first 验证下用 Google 的 Gemini 模型构建的。
+    description:
+      en: "ButterSim pairs the bsm_compiler dataflow compiler (sw/bsm_compiler, Verilator-derived) with synthesizable ButterSim D1 SystemVerilog RTL (257 pipelined RV64IMCB+Zicond cores across 64 tiles) and the Twin-Plane Virtual Platform (btrsim_vp) using DRAMSim3 and BookSim2 timing models. The README states that the hardware has not yet been fabricated in physical silicon, and that all reported performance figures (253.33 kHz steady geometric mean across Nyuzi, Core-ET-Erbium, and Vortex at a 2.5 GHz target clock) come from the cycle-accurate virtual platform rather than real-world silicon. The public history is a single initial commit from 2026-12-05."
+      zh: "ButterSim 将 bsm_compiler 数据流编译器（sw/bsm_compiler，衍生自 Verilator）与可综合的 ButterSim D1 SystemVerilog RTL（跨 64 个 tile 的 257 个流水线 RV64IMCB+Zicond 核心）以及使用 DRAMSim3 和 BookSim2 时序模型的 Twin-Plane 虚拟平台（btrsim_vp）结合在一起。README 明确说明硬件尚未在物理硅片上流片，所有报告的性能数据（以 2.5 GHz 为目标时钟，在 Nyuzi、Core-ET-Erbium 和 Vortex 上取得 253.33 kHz 稳态几何均值）均来自周期精确虚拟平台，而非真实流片硅结果。公开历史只有 2026-12-05 的单个初始提交。"
+    repo_url: "https://github.com/manili/ButterSim"
+    homepage_url: null
+    article_urls:
+      - "https://news.ycombinator.com/item?id=50785717"
+    harnesses: [unknown]
+    models: [unknown]
+    categories: [other]
+    difficulty: high
+    evidence:
+      - type: official_social
+        url: "https://news.ycombinator.com/item?id=50785717"
+        quote: "Almost the entire codebase was built with Google's Gemini models under my supervision and test-first verification"
+        accessed: "2026-12-14"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: The author (Mohammad A. Nili / manili) states in his Show HN post that almost the entire codebase was built with Google's Gemini models under his supervision and test-first verification. The repository also contains GEMINI.md and .agents/skills/ workflow guidelines, though GEMINI.md itself does not make an authorship claim.
+      zh: 作者（Mohammad A. Nili / manili）在 Show HN 帖中表示，几乎整个代码库都是在他的监督和 test-first 验证下由 Google 的 Gemini 模型构建的。仓库中也包含 GEMINI.md 和 .agents/skills/ 工作流规范，但 GEMINI.md 本身未作编写归属声明。
+    verified: author_claimed
+    stars: 4
+    stars_checked_at: "2026-12-14"
+    license: Apache-2.0
+    languages: [SystemVerilog, C, Verilog, C++, Python, Shell, Scala, Assembly]
+    status: active
+    listed_at: "2026-12-14"
+    first_public_at: "2026-12-05"
+    notes:
+      en: "The Gemini authorship claim comes from the author's Show HN post (2026-12-06T17:38:53Z, before the 2026-12-07 scan, so this is a backfill), not from the repository README; GEMINI.md is an engineering-invariants file rather than an authorship statement, and the single initial commit has no co-author trailer. Neither the agent harness nor a Gemini model version is named, so both are recorded as unknown. Categorized as other rather than emulator because this is a hardware RTL simulation accelerator (emulator in this catalog covers software/ISA/API emulators). The repository is Apache-2.0 overall, with sw/bsm_compiler retaining its upstream LGPL-3.0-only OR Artistic-2.0 license and SpinalHDL-generated netlists under Apache-2.0 AND MIT; GitHub also reports minor Makefile, Linker Script, and Pascal bytes omitted here."
+      zh: "Gemini 编写声明来自作者的 Show HN 帖（发布时间为 2026-12-06T17:38:53Z，早于 2026-12-07 扫描，因此属于补录），并非来自仓库 README；GEMINI.md 是工程不变量规范而非作者归属声明，且仓库仅有单个初始提交，没有共同作者署名。来源未写明代理 harness 和 Gemini 模型版本，因此两者都记为 unknown。分类记为 other 而非 emulator，因为这是硬件 RTL 仿真加速器（本目录中的 emulator 指软件、指令集或 API 模拟器）。仓库整体采用 Apache-2.0，其中 sw/bsm_compiler 保留上游 LGPL-3.0-only OR Artistic-2.0 许可，SpinalHDL 生成的网表为 Apache-2.0 AND MIT；GitHub 另外统计到的少量 Makefile、Linker Script 和 Pascal 未列入此处。"
+
+  - id: artisan-defense
+    name: Artisan Defense
+    summary:
+      en: A Laravel-themed tower defense browser game (16 ecosystem towers, 240 upgrades, 100 waves, and a WebMCP agent interface) built with Claude Code and up to six parallel worktree subagents over 47 hours while the author steered with short prompts.
+      zh: 以 Laravel 生态为主题的浏览器塔防游戏（16 种防御塔、240 项升级、100 波敌人并支持 WebMCP agent 接口）。作者在约 47 小时内用短提示引导 Claude Code 及最多六个并行 worktree 子 agent 完成构建。
+    description:
+      en: "Artisan Defense is a playable browser game at artisandefense.dev built with TypeScript 6, Svelte 5 runes, PixiJS 8, and Vite 8 (~31,100 lines outside JSON and ~15,400 lines of JSON, with 485 Vitest and 50 Playwright tests). The author's build write-up (2026-10-10) reports 2 top-level Claude Code sessions and 27 subagents (23 in git worktrees): Claude Opus 5.5 ran both main sessions and 26 of 27 subagents, while Claude Fable 5.1 ran one subagent for deterministic trailer gameplay capture. The author generated images with gpt-image-2 and music with Suno v6, and the source repository remains private."
+      zh: "Artisan Defense 是可在 artisandefense.dev 游玩的浏览器游戏，基于 TypeScript 6、Svelte 5 runes、PixiJS 8 与 Vite 8 构建（JSON 之外约 31,100 行代码、约 15,400 行 JSON，含 485 个 Vitest 与 50 个 Playwright 测试）。作者在 2026-10-10 的构建文章中记录了 2 个顶层 Claude Code 会话与 27 个子 agent（23 个在 git worktree 中）：Claude Opus 5.5 运行两个主会话及 27 个子 agent 中的 26 个，Claude Fable 5.1 运行其中 1 个负责确定性预告片画面录制的子 agent。作者另用 gpt-image-2 生成图像、Suno v6 生成配乐，源码仓库目前为私有。"
+    repo_url: null
+    homepage_url: "https://artisandefense.dev/"
+    article_urls:
+      - "https://helgesver.re/articles/how-i-built-artisan-defense"
+    harnesses: [claude-code]
+    models: [claude-opus-5.5, claude-fable-5.1]
+    categories: [game]
+    difficulty: high
+    evidence:
+      - type: author_blog
+        url: "https://helgesver.re/articles/how-i-built-artisan-defense"
+        quote: "Claude did the building: concept boards, spec, engine, UI, image prompts, lyrics, trailer pipeline, reviews and releases, with up to six subagents at a time in git worktrees."
+        accessed: "2026-12-14"
+      - type: author_blog
+        url: "https://helgesver.re/articles/how-i-built-artisan-defense"
+        quote: "The game's repository is private, so every snippet is copied from it verbatim, with its file path above the code."
+        accessed: "2026-12-14"
+    human_involvement: steered_agent
+    human_involvement_notes:
+      en: Helge Sverre steered the sessions with 96 short prompts (median 17 words) in the build session plus 11 in the song session, judged screenshots and concept boards, and manually ran Suno generation, Song Master Pro 5 stem analysis, YouTube upload, domain setup, and Vercel linking.
+      zh: 作者 Helge Sverre 在构建会话中发送了 96 条短提示（中位数 17 个词）、在配乐会话中发送 11 条，负责评审截图与概念板，并手动完成 Suno 配乐生成、Song Master Pro 5 分轨分析、YouTube 上传、域名配置与 Vercel 绑定。
+    verified: official_claim_no_source
+    stars: null
+    stars_checked_at: "2026-12-14"
+    license: null
+    languages: [TypeScript, Python]
+    status: no_public_source
+    listed_at: "2026-12-14"
+    first_public_at: "2026-10-08"
+    notes:
+      en: "The source repository is private according to the author, so this entry is marked Unverified via official_claim_no_source. The article is dated 2026-10-10 (outside the weekly scan window, making this a backfill) and states that v0.1.0 was tagged and deployed to production with artisandefense.dev on 2026-10-08 UTC. Claude Fable 5.1 is included because it ran one trailer-capture subagent in the build; gpt-image-2 and Suno v6 are omitted from models because they generated art and music rather than code. Implementation languages (TypeScript for the engine/client and Python for art and trailer pipeline scripts) are copied from the article because no public repository exists."
+      zh: "作者说明游戏仓库为私有，因此本条通过 official_claim_no_source 标为未验证。文章日期为 2026-10-10（早于每周扫描窗口，因此属于补录），文中写 v0.1.0 已于 UTC 2026-10-08 打标签并部署到正式环境与 artisandefense.dev。列入 claude-fable-5.1 是因为它在构建中负责 1 个预告片画面录制子 agent；gpt-image-2 和 Suno v6 用于生成图像和音乐而非编写代码，未列入 models。由于没有公开仓库，实现语言（引擎与客户端用的 TypeScript，以及美术与预告片流水线脚本用的 Python）直接摘自文章。"
